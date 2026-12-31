@@ -1,0 +1,84 @@
+.header, .actions, .logo, .account, .guide > div {
+  display: flex;
+  align-items: center;
+}
+
+.header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: clamp(1.125rem, 1.85vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  gap: .48rem;
+  font-size: 1.85rem;
+  font-weight: 820;
+  letter-spacing: -.05em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.actions {
+  gap: clamp(1.2rem, 3vw, 2.25rem);
+  flex-wrap: wrap;
+  font-size: .975rem;
+  font-weight: 620;
+}
+
+.help { min-height: 2.75rem; }
+.help svg { display: none; }
+.help:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+.account {
+  border: 1px solid #aaa99f;
+  padding: .58rem 1.1rem;
+  gap: .4rem;
+  border-radius: 2rem;
+  text-decoration: none;
+}
+
+.account:hover, .guide > div button:hover { background: #eeede7; }
+.account svg { width: 1.1em; height: 1.1em; }
+
+.guide {
+  width: min(32rem, 92%);
+  padding: clamp(1.125rem, 4vw, 2.25rem);
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 1.5rem;
+  line-height: 1.55;
+}
+
+.guide::backdrop { background: #18171066; }
+.guide > div { justify-content: space-between; gap: .5rem; }
+.guide > div button { padding: .7rem; display: flex; border-radius: 50%; }
+.guide ol { padding-inline-start: 1.2rem; margin: 1.25rem 0; }
+.guide li { padding-inline-start: .3rem; margin: 1rem 0; }
+.guide li::marker { font-weight: bold; }
+.guide p { margin-bottom: 1.5rem; color: var(--muted); }
+
+@media (max-width: 36rem) {
+  .logo { font-size: 1.55rem; gap: .3rem; }
+  .logo img { width: 2.15rem; height: auto; }
+  .actions { font-size: .9rem; gap: .9rem; }
+  .account { padding-inline: .8rem; }
+  .account svg { display: none; }
+}
+
+@media (max-width: 28rem) {
+  .actions { gap: .25rem; }
+  .help { display: grid; place-items: center; width: 2.75rem; border-radius: 50%; }
+  .help:hover { background: #eeede7; }
+  .help span { display: none; }
+  .help svg { display: block; width: 1.55rem; height: 1.55rem; }
+}
+
+@media (max-width: 24rem) {
+  .header { gap: .25rem; }
+  .logo { font-size: 1.2rem; }
+  .logo img { width: 1.75rem; }
+  .account { padding-inline: .5rem; }
+}

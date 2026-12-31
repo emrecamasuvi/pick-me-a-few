@@ -1,0 +1,31 @@
+.viewer { max-width: 53rem; margin: 2rem auto; }
+.viewer h1 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); }
+.summary a, .back, .pagination button, .pagination label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 620;
+  text-decoration: none;
+}
+.summary a:hover, .back:hover { text-decoration: underline; }
+.back { margin: 0 0 2rem; }
+.summary, .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+.summary { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.summary p { color: var(--muted); scroll-margin-top: 1.25rem; }
+.pagination button, .pagination select {
+  padding: .65rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.pagination select { font: inherit; color: inherit; background: white; }
+.pagination button:hover:not(:disabled) { background: #eeede5; }
+@media (max-width: 32rem) {
+  .pagination label { order: -1; flex-basis: 100%; justify-content: center; }
+}

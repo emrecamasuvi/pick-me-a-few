@@ -1,0 +1,40 @@
+{
+  "name": "pick-me-a-few",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pick a few random videos from your YouTube playlists when you can't decide what to watch",
+  "license": "ISC",
+  "type": "module",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "frontend": "pnpm --filter frontend dev",
+    "dev:all": "pnpm -r --parallel --include-workspace-root run dev",
+    "build": "pnpm --filter frontend build",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc && pnpm --filter frontend typecheck",
+    "lint": "pnpm --filter frontend lint",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^24.0.0",
+    "@types/passport": "^1.0.17",
+    "@types/passport-google-oauth20": "^2.0.17",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

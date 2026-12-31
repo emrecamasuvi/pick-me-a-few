@@ -1,0 +1,36 @@
+@import '@fontsource-variable/dm-sans/standard.css';
+
+:root {
+  font-family: 'DM Sans Variable', system-ui, sans-serif;
+  color-scheme: light;
+  --paper: #faf9f4;
+  --ink: #191916;
+  --muted: #494942;
+  --line: #deddd5;
+  --orange: #ff572e;
+  --error: #992914;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, ul, figure { margin: 0; }
+body { overflow-wrap: anywhere; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.12; letter-spacing: -.028em; }
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.875rem); }
+a, button, input { font: inherit; color: inherit; }
+a { text-underline-offset: .22em; }
+button { cursor: pointer; background: none; padding: 0; border: 0; }
+button:disabled { color: var(--muted); background: #e8e7e0; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #1651b7; outline-offset: 4px; }
+svg { width: 1.3em; height: 1.3em; flex-shrink: 0; }
+img { max-width: 100%; display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button, a { transition: background-color .18s, transform .18s, box-shadow .18s; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+}

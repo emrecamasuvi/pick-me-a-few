@@ -1,0 +1,33 @@
+node_modules/
+dist/
+
+# Secrets. Only the root .env.example template is committed.
+.env*
+*.env
+*.env.bak
+*.env.backup
+*.env~
+!/.env.example
+.npmrc
+
+# Downloaded Google OAuth and service-account JSON credentials.
+client_secret*.json
+client-secret*.json
+*.apps.googleusercontent.com.json
+credentials.json
+application_default_credentials.json
+google-credentials*.json
+google_credentials*.json
+oauth-credentials*.json
+oauth_credentials*.json
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*serviceaccount*.json
+*-firebase-adminsdk-*.json
+# Google Cloud's default service account download name ends in 12 hex digits.
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+
+.vscode/
+.DS_Store
+*.log

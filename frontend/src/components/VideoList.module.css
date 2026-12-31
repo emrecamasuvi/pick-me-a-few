@@ -1,0 +1,29 @@
+.videos { padding: 0; list-style: none; }
+.videos li {
+  position: relative;
+  display: grid;
+  align-items: start;
+  grid-template-columns: auto 26% minmax(0, 1fr);
+  gap: clamp(.75rem, 1.4vw, 1.4rem);
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.number { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 550; }
+.videos img { width: 100%; aspect-ratio: 16 / 9; border-radius: .7rem; object-fit: cover; }
+.title { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.02em; }
+.title svg { width: .95em; height: .95em; vertical-align: middle; }
+.videos a { text-decoration: none; }
+.videos a::before { content: ''; position: absolute; inset: .25rem 0; }
+.videos a:hover { text-decoration: underline; }
+.videos p, .videos summary { color: var(--muted); margin-top: .3rem; }
+.videos details { position: relative; }
+.videos details p { white-space: pre-line; }
+.videos summary { cursor: pointer; font-size: .96rem; padding-block: .25rem; }
+.videos summary:hover { text-decoration: underline; }
+
+@media (max-width: 32rem) {
+  .videos li { grid-template-columns: 30% minmax(0, 1fr); }
+  .number { display: none; }
+  .title { font-size: 1.025rem; }
+}

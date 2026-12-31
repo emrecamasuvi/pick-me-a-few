@@ -1,0 +1,161 @@
+.sample {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 36rem;
+  justify-self: center;
+  container-type: inline-size;
+}
+
+.stack {
+  width: 71%;
+  position: relative;
+  margin-top: 10cqw;
+  margin-bottom: 7cqw;
+}
+
+.card, .left, .right {
+  display: block;
+  background: #fff;
+  padding: 2.2cqw;
+  border-radius: 3.4cqw;
+  box-shadow: 0 0 0 1px #3028120a, 0 2px 5px #30281212, 0 10px 20px #30281214, 0 26px 36px -15px #30281238;
+}
+
+.card {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top { position: relative; transform: rotate(-2deg); }
+.cover { display: block; position: relative; }
+.cover img, .left img, .right img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.7cqw;
+  object-fit: cover;
+}
+
+.left, .right {
+  display: grid;
+  position: absolute;
+  width: 91%;
+  top: 2%;
+  left: 4.5%;
+  padding-bottom: 8%;
+}
+
+.left { transform: translate(-18%, -4%) rotate(-16deg); }
+.right { transform: translate(19%, -2%) rotate(14deg); }
+.left > *, .right > * { grid-area: 1 / 1; }
+.left button, .right button { width: 12%; min-width: 1.5rem; }
+.left button { justify-self: start; margin-left: -.5rem; }
+.right button { justify-self: end; margin-right: -.5rem; }
+/* Make the entire exposed part of each print clickable, including the upper corners. */
+.left button::after, .right button::after { content: ''; position: absolute; inset: 0; border-radius: 3.4cqw; }
+.left button:active:not(:disabled), .right button:active:not(:disabled) { transform: none; }
+@supports selector(:has(:focus-visible)) {
+  .left button:focus-visible, .right button:focus-visible { outline: none; }
+  .left:has(:focus-visible), .right:has(:focus-visible) { outline: 3px solid #1651b7; outline-offset: 3px; }
+}
+.rays {
+  width: 15%;
+  height: auto;
+  position: absolute;
+  right: -17%;
+  top: -17%;
+  fill: none;
+  stroke: var(--orange);
+  stroke-linecap: round;
+  stroke-width: 5;
+  transform: rotate(9deg);
+}
+
+.duration {
+  position: absolute;
+  bottom: 5%;
+  right: 3%;
+  padding: .12em .48em;
+  border-radius: .38em;
+  color: white;
+  background: var(--ink);
+  font-weight: 650;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 2.85cqw 1.1cqw 1.2cqw;
+  color: var(--muted);
+  line-height: 1.4;
+  font-size: .925rem;
+}
+
+.details strong {
+  display: block;
+  color: var(--ink);
+  background: #fff;
+  font-size: clamp(1rem, 3.4cqw, 1.23rem);
+  letter-spacing: -.035em;
+  line-height: 1.27;
+  margin-bottom: .12em;
+}
+
+.play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(2.125rem, 8.5cqw, 3rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: var(--ink);
+}
+
+.shuffle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem 1.25rem;
+  gap: .6rem;
+  font-weight: 670;
+  letter-spacing: -.02em;
+  border-radius: 2rem;
+}
+
+.shuffle:hover { background: #ecebe3; }
+.card:hover .play { background: #af381b; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: deal .35s cubic-bezier(.2, .8, .3, 1); }
+  .left, .right { transition: transform .25s ease-out; }
+  .left:has(button:hover) { transform: translate(-21%, -7%) rotate(-19deg); }
+  .right:has(button:hover) { transform: translate(22%, -5%) rotate(17deg); }
+  .card:hover { transform: translateY(-4px); }
+}
+
+@keyframes deal {
+  from { transform: translate(3%, -4%) rotate(5deg); }
+  to { transform: none; }
+}
+
+@container (width < 25rem) {
+  .stack { width: 76%; }
+  .details { align-items: flex-start; }
+  .left, .right { width: 86%; left: 7%; }
+  .details strong { text-wrap: balance; min-height: 2lh; }
+}
+
+@container (width < 15rem) {
+  .details { flex-direction: column; }
+  .stack { width: 76%; }
+  .left button { margin-left: -.8rem; }
+  .right button { margin-right: -.8rem; }
+  .details strong { min-height: 3lh; }
+  .details strong + span { display: block; min-height: 2lh; }
+  .rays { display: none; }
+  .shuffle { padding-inline: .1rem; }
+}

@@ -1,0 +1,139 @@
+.results { max-width: 68rem; margin-inline: auto; }
+.results > p { margin-bottom: 1rem; }
+.feature {
+  --gap: clamp(2rem, 5vw, 4rem);
+  --poster-width: calc((100% - var(--gap)) * .52);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--poster-width) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gap);
+  margin-block: clamp(3rem, 7vw, 6.5rem);
+}
+.feature:has(details[open]) { align-items: start; }
+
+.poster {
+  position: relative;
+  background: white;
+  padding: clamp(.5rem, 1vw, .8rem);
+  border-radius: 1.35rem;
+  box-shadow: 0 0 0 1px #3028120a, 0 2px 5px #30281212, 0 16px 28px -10px #30281230;
+  transform: rotate(-2deg);
+}
+
+.poster img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .75rem; }
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 5vw, 4rem);
+  aspect-ratio: 1;
+  color: white;
+  background: var(--ink);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  box-shadow: 0 2px 12px #0002;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 680;
+  margin-bottom: .75rem;
+}
+
+.eyebrow::before { content: ''; width: .72rem; height: .72rem; border-radius: 50%; background: var(--orange); }
+.feature h1 { font-size: clamp(2rem, 3.45vw, 3.35rem); line-height: 1.1; }
+.channel, .description { color: var(--muted); }
+.channel { margin-top: .7rem; font-size: 1.12rem; }
+.watch { margin-top: 1.6rem; font-size: 1.1rem; padding: .9rem 1.6rem; }
+/* The thumbnail and the button share a single link and tab stop. */
+.watch::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  margin-block: auto;
+  width: var(--poster-width);
+  aspect-ratio: 16 / 9;
+  transform: rotate(-2deg);
+}
+.feature:has(details[open]) .watch::before { bottom: auto; }
+.watch:active { transform: none; }
+.feature:has(.watch:hover) .play { background: #af381b; }
+
+.description { position: relative; margin-top: .6rem; }
+.description summary { cursor: pointer; width: fit-content; padding-block: .65rem; }
+.description summary:hover { text-decoration: underline; }
+.description p { white-space: pre-line; line-height: 1.6; }
+
+.actions, .edit, .actions button, .actions a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.actions, .edit { flex-wrap: wrap; gap: .4rem clamp(1rem, 2.5vw, 2rem); }
+.actions { border-top: 1px solid var(--line); padding-block: 1.1rem; }
+.edit { margin-left: auto; color: var(--muted); }
+.actions button, .actions a {
+  font-weight: 620;
+  min-height: 2.75rem;
+  text-decoration: none;
+  justify-content: center;
+}
+.actions > button { font-size: 1.15rem; font-weight: 700; }
+.actions > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.actions button:hover, .actions a:hover, .edit [aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+}
+
+.save, .outcome {
+  max-width: 30rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: .85rem;
+  padding-block: 1rem;
+}
+.save { margin-left: auto; }
+.save label { font-weight: 650; }
+.save input {
+  width: 100%;
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 1px solid #8b8a83;
+  border-radius: .75rem;
+  background: white;
+}
+.save p { color: var(--muted); }
+.save p[role="alert"] { color: var(--error); }
+
+@media (max-width: 45rem) {
+  .results { max-width: 32rem; }
+  .feature { --poster-width: 100%; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin-block: 2rem 1.5rem; }
+  .poster { width: var(--poster-width); justify-self: center; }
+  .watch::before { inset: 0 0 auto; margin-inline: auto; }
+  .feature h1 { font-size: clamp(1.6rem, 6.8vw, 2.25rem); }
+  .eyebrow { margin-bottom: .4rem; }
+  .channel { margin-top: .4rem; font-size: 1rem; }
+  .watch { margin-top: 1.1rem; width: 100%; }
+  .edit { margin-left: 0; }
+  .actions { padding-block: .5rem; }
+  .save { margin-left: 0; }
+}
+@media (max-width: 45rem) and (max-height: 44rem) {
+  .feature { --poster-width: min(100%, max(12rem, 47svh)); }
+  .feature h1 { font-size: clamp(1.5rem, 6.8vw, 1.875rem); }
+  .watch { margin-top: .75rem; }
+}
+@media (max-width: 28rem) {
+  .edit { width: 100%; justify-content: space-between; gap: .5rem; font-size: .94rem; }
+}
+@media (max-width: 24rem) {
+  .edit svg { display: none; }
+  .feature { gap: 1.1rem; margin-top: 1.4rem; }
+}
